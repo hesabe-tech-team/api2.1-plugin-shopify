@@ -1,0 +1,22 @@
+api_version = "2022-07"
+
+[[extensions]]
+name = "hesabe extension"
+type = "payments_extension"
+handle = "hesabe-extension"
+payment_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp"
+refund_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp_refund"
+capture_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp_capture"
+void_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp_void"
+multiple_capture = false
+merchant_label = "HESABE PAYMENT GATEWAY"
+supported_countries = [ "BH", "JO", "KW", "LB", "OM", "QA", "SA", "AE", "EG" ]
+supported_payment_methods = [ "knet", "kfast", "master", "visa", "american_express" ]
+test_mode_available = true
+supports_oversell_protection = false
+supports_3ds = true
+supports_deferred_payments = true
+supports_installments = true
+
+  [[extensions.targeting]]
+  target = "payments.offsite.render"
