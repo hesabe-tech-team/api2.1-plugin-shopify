@@ -1,14 +1,14 @@
-api_version = "2025-07"
+api_version = "2026-01"
 uid = "8bab17f2-1e66-a17e-6239-1a2650036d05b73b5059"
 
 [[extensions]]
 name = "hesabe extension"
 type = "payments_extension"
 handle = "hesabe-extension"
-payment_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp"
-refund_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp_refund"
-capture_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp_capture"
-void_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp_void"
+payment_session_url = "https://testapi.hesabe.com/api/checkout/indirect/shopifyapp"
+refund_session_url = "https://testapi.hesabe.com/api/checkout/indirect/shopifyapp_refund"
+capture_session_url = "https://testapi.hesabe.com/api/checkout/indirect/shopifyapp_capture"
+void_session_url = "https://testapi.hesabe.com/api/checkout/indirect/shopifyapp_void"
 multiple_capture = false
 merchant_label = "HESABE PAYMENT GATEWAY"
 supported_countries = [ "BH", "JO", "KW", "LB", "OM", "QA", "SA", "AE", "EG" ]
