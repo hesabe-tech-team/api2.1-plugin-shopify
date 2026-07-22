@@ -4,7 +4,6 @@ client_id = "178e420043c4839517e0e3d2e6842ec4"
 name = "test-payment-app"
 application_url = "https://testmerchantapi.hesabe.com/api/v1/shopify"
 embedded = false
-#handle = "hesabe-1"
 
 [build]
 dev_store_url = "testhsb.myshopify.com"
