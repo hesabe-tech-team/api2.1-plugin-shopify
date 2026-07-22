@@ -1,4 +1,4 @@
-api_version = "2025-07"
+api_version = "2026-01"
 uid = "8bab17f2-1e66-a17e-6239-1a2650036d05b73b5059"
 
 [[extensions]]
@@ -12,7 +12,7 @@ void_session_url = "https://api.hesabe.com/api/checkout/indirect/shopifyapp_void
 multiple_capture = false
 merchant_label = "HESABE PAYMENT GATEWAY"
 supported_countries = [ "BH", "JO", "KW", "LB", "OM", "QA", "SA", "AE", "EG" ]
-supported_payment_methods = [ "knet", "master", "visa", "american_express" ]
+supported_payment_methods = [ "knet", "master", "visa", "american_express", "samsung_pay" ]
 test_mode_available = true
 supports_oversell_protection = false
 supports_3ds = true
