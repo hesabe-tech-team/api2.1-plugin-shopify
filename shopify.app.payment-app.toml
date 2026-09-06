@@ -1,0 +1,28 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "9727a186e6aae2a8743b9295bd544ecb"
+application_url = "https://testmerchantapi.hesabe.com/api/v1/shopify"
+embedded = true
+name = "Payment App"
+handle = "test-12402"
+
+[pos]
+embedded = true
+
+[auth]
+redirect_urls = [ "https://testmerchantapi.hesabe.com/api/v1/shopify/services" ]
+
+[webhooks]
+api_version = "2023-07"
+
+  [[webhooks.subscriptions]]
+  uri = "https://merchantapi.hesbstck.com/api/shopify/webhooks/customer_data_request"
+  compliance_topics = [ "customers/data_request" ]
+
+  [[webhooks.subscriptions]]
+  uri = "https://merchantapi.hesbstck.com/api/shopify/webhooks/customer_redact"
+  compliance_topics = [ "customers/redact" ]
+
+  [[webhooks.subscriptions]]
+  uri = "https://merchantapi.hesbstck.com/api/shopify/webhookss/shop_redact"
+  compliance_topics = [ "shop/redact" ]

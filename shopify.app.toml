@@ -1,12 +1,16 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "178e420043c4839517e0e3d2e6842ec4"
-name = "test-payment-app"
 application_url = "https://testmerchantapi.hesabe.com/api/v1/shopify"
 embedded = false
+name = "test-payment-app"
 
-[build]
-dev_store_url = "testhsb.myshopify.com"
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_orders,read_payment_gateways,write_orders,write_payment_gateways,write_payment_sessions,write_products"
+
+[auth]
+redirect_urls = [ "https://testmerchantapi.hesabe.com/api/v1/shopify/services" ]
 
 [webhooks]
 api_version = "2023-07"
@@ -23,20 +27,13 @@ api_version = "2023-07"
   uri = "/webhooks/shop_redact"
   compliance_topics = [ "shop/redact" ]
 
-[access_scopes]
-# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_orders,read_payment_gateways,write_orders,write_payment_gateways,write_payment_sessions,write_products"
-
-[auth]
-redirect_urls = [ "https://testmerchantapi.hesabe.com/api/v1/shopify/services" ]
+[pos]
+embedded = false
 
 [app_proxy]
 url = "https://hesabe.com/shopify"
 subpath = "hesabe"
 prefix = "apps"
-
-[pos]
-embedded = false
 
 [app_preferences]
 url = "https://hesabe.com/preferences"

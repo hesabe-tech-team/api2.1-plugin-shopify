@@ -12,7 +12,8 @@ void_session_url = "https://testapi.hesabe.com/api/checkout/indirect/shopifyapp_
 multiple_capture = false
 merchant_label = "HESABE PAYMENT GATEWAY"
 supported_countries = [ "BH", "JO", "KW", "LB", "OM", "QA", "SA", "AE", "EG" ]
-supported_payment_methods = [ "knet", "master", "visa", "american_express", "samsung_pay" ]
+# "hesabe" is invalid until merged into activemerchant/payment_icons AND Shopify production syncs that gem.
+supported_payment_methods = [ "hesabe", "knet", "master", "visa", "american_express", "samsung_pay" ]
 test_mode_available = true
 supports_oversell_protection = false
 supports_3ds = true
