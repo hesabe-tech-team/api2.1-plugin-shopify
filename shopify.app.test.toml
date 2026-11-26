@@ -1,16 +1,9 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
 
 client_id = "178e420043c4839517e0e3d2e6842ec4"
+name = "test-payment-app"
 application_url = "https://testmerchantapi.hesabe.com/api/v1/shopify"
 embedded = false
-name = "test-payment-app"
-
-[access_scopes]
-# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
-scopes = "read_orders,read_payment_gateways,write_orders,write_payment_gateways,write_payment_sessions,write_products"
-
-[auth]
-redirect_urls = [ "https://testmerchantapi.hesabe.com/api/v1/shopify/services" ]
 
 [webhooks]
 api_version = "2023-07"
@@ -29,6 +22,19 @@ api_version = "2023-07"
 
 [pos]
 embedded = false
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_orders,read_payment_gateways,write_orders,write_payment_gateways,write_payment_sessions,write_products"
+
+[auth]
+# Must exactly match the redirect_uri used by testmerchantapi during OAuth (no trailing slash).
+redirect_urls = [
+  "https://testmerchantapi.hesabe.com/api/v1/shopify",
+  "https://testmerchantapi.hesabe.com/api/v1/shopify/services",
+  "https://testmerchantapi.hesabe.com/api/v1/shopify/callback",
+  "https://testmerchantapi.hesabe.com/api/v1/shopify/auth/callback"
+]
 
 [app_proxy]
 url = "https://hesabe.com/shopify"

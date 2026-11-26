@@ -1,0 +1,43 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+# Dev (dev-payment-app) — payment host: https://dev-paymentapi.hesabe.com
+#
+# If client_id is missing/wrong, link the Partner app:
+#   shopify app config link --config shopify.app.dev.toml
+
+client_id = ""
+application_url = "https://dev-merchantapi.hesabe.com/api/v1/shopify"
+embedded = false
+name = "dev-payment-app"
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_orders,read_payment_gateways,write_orders,write_payment_gateways,write_payment_sessions,write_products"
+
+[auth]
+redirect_urls = [ "https://dev-merchantapi.hesabe.com/api/v1/shopify/services" ]
+
+[webhooks]
+api_version = "2023-07"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customer_data_request"
+  compliance_topics = [ "customers/data_request" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customer_redact"
+  compliance_topics = [ "customers/redact" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/shop_redact"
+  compliance_topics = [ "shop/redact" ]
+
+[pos]
+embedded = false
+
+[app_proxy]
+url = "https://hesabe.com/shopify"
+subpath = "hesabe"
+prefix = "apps"
+
+[app_preferences]
+url = "https://hesabe.com/preferences"

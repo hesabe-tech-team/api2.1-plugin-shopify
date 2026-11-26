@@ -1,0 +1,44 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+# Production (HESABE) — payment host: https://api.hesabe.com
+
+client_id = "24953884a95dd5d74b4030c2208c9729"
+name = "HESABE"
+application_url = "https://merchantapi.hesabe.com/api/v1/shopify"
+embedded = false
+handle = "hesabe-1"
+
+[build]
+dev_store_url = "hesabe-test.myshopify.com"
+
+[webhooks]
+api_version = "2023-07"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customer_data_request"
+  compliance_topics = [ "customers/data_request" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/customer_redact"
+  compliance_topics = [ "customers/redact" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/shop_redact"
+  compliance_topics = [ "shop/redact" ]
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_orders,read_payment_gateways,write_orders,write_payment_gateways,write_payment_sessions,write_products"
+
+[auth]
+redirect_urls = [ "https://merchantapi.hesabe.com/api/v1/shopify/services" ]
+
+[app_proxy]
+url = "https://hesabe.com/shopify"
+subpath = "hesabe"
+prefix = "apps"
+
+[pos]
+embedded = false
+
+[app_preferences]
+url = "https://hesabe.com/preferences"
