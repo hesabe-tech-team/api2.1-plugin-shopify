@@ -24,8 +24,8 @@ Shopify checkout does **not** load logos from this extension folder. Icons come 
 Update `shopify.extension.toml`:
 
 ```toml
-supported_payment_methods = [ "hesabe", "knet", "master", "visa", "american_express", "samsung_pay" ]
-buyer_label = "Hesabe"
+supported_payment_methods = [ "hesabe", "knet", "master", "visa", "american_express", "samsung_pay", "deema" ]
+buyer_label = "Credit & Debit Cards"
 ```
 
 Then run `shopify app deploy`.
