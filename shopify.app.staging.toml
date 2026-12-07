@@ -1,5 +1,4 @@
 # Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
-# Staging (Payment App) — payment host: https://sandbox.hesabe.com
 
 client_id = "9727a186e6aae2a8743b9295bd544ecb"
 name = "Payment App"
@@ -22,15 +21,11 @@ api_version = "2023-07"
   uri = "/webhooks/shop_redact"
   compliance_topics = [ "shop/redact" ]
 
-[pos]
-embedded = false
-
 [access_scopes]
 # Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
 scopes = "read_orders,read_payment_gateways,write_orders,write_payment_gateways,write_payment_sessions,write_products"
 
 [auth]
-# Must exactly match the redirect_uri used by merchantapisandbox during OAuth (no trailing slash).
 redirect_urls = [
   "https://merchantapisandbox.hesabe.com/api/v1/shopify",
   "https://merchantapisandbox.hesabe.com/api/v1/shopify/services",
@@ -43,5 +38,11 @@ url = "https://hesabe.com/shopify"
 subpath = "hesabe"
 prefix = "apps"
 
+[pos]
+embedded = false
+
 [app_preferences]
 url = "https://hesabe.com/preferences"
+
+[network_access]
+allowed_sources = [ ]

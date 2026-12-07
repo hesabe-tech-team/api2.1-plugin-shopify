@@ -42,3 +42,7 @@ embedded = false
 
 [app_preferences]
 url = "https://hesabe.com/preferences"
+
+[network_access]
+# No external servers are loaded from or called on the online store.
+allowed_sources = []
