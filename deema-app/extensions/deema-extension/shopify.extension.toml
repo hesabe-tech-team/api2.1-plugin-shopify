@@ -1,0 +1,21 @@
+api_version = "2026-01"
+
+[[extensions]]
+name = "deema extension"
+type = "payments_extension"
+handle = "deema-extension"
+payment_session_url = "https://dev-paymentapi.hesabe.com/api/checkout/indirect/shopifydeema"
+refund_session_url = "https://dev-paymentapi.hesabe.com/api/checkout/indirect/shopifydeema_refund"
+multiple_capture = false
+merchant_label = "DEEMA PAY LATER"
+buyer_label = "Pay Later with Deema"
+supported_countries = [ "KW" ]
+supported_payment_methods = [ "deema" ]
+test_mode_available = true
+supports_oversell_protection = false
+supports_3ds = false
+supports_deferred_payments = true
+supports_installments = true
+
+  [[extensions.targeting]]
+  target = "payments.offsite.render"

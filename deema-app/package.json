@@ -1,0 +1,26 @@
+{
+  "name": "hesabe-deema-shopify",
+  "version": "1.0.0",
+  "license": "UNLICENSED",
+  "scripts": {
+    "shopify": "shopify",
+    "build": "shopify app build",
+    "dev": "shopify app dev",
+    "info": "shopify app info",
+    "generate": "shopify app generate",
+    "deploy": "shopify app deploy",
+    "env:dev": "node scripts/set-payment-env.mjs dev",
+    "env:test": "node scripts/set-payment-env.mjs test",
+    "env:staging": "node scripts/set-payment-env.mjs staging",
+    "env:production": "node scripts/set-payment-env.mjs production",
+    "deploy:dev": "node scripts/set-payment-env.mjs dev && shopify app deploy --config shopify.app.dev.toml",
+    "deploy:test": "node scripts/set-payment-env.mjs test && shopify app deploy --config shopify.app.test.toml",
+    "deploy:staging": "node scripts/set-payment-env.mjs staging && shopify app deploy --config shopify.app.staging.toml",
+    "deploy:production": "node scripts/set-payment-env.mjs production && shopify app deploy --config shopify.app.production.toml"
+  },
+  "dependencies": {},
+  "private": true,
+  "workspaces": [
+    "extensions/*"
+  ]
+}
